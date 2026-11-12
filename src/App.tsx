@@ -972,6 +972,7 @@ function App() {
           <img
             src="/images/Heroimage .jpg"
             alt="Leopard walking along an acacia tree branch on safari"
+            fetchPriority="high"
             className="w-full h-full object-cover object-[center_58%]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
@@ -1138,6 +1139,8 @@ function App() {
                     <img
                       src={pkg.image}
                       alt={pkg.title}
+                      loading="lazy"
+                      fetchPriority="low"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     {pkg.popular && (
@@ -1277,6 +1280,8 @@ function App() {
                           key={imageIndexes[destination.id] || 0}
                           src={destination.images[imageIndexes[destination.id] || 0]}
                           alt={destination.name}
+                          loading="lazy"
+                          fetchPriority="low"
                           initial={{ opacity: 0, scale: 1.08 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0 }}
@@ -1372,6 +1377,7 @@ function App() {
                   src={customerReviewImage.src}
                   alt={customerReviewImage.alt}
                   loading="lazy"
+                  fetchPriority="low"
                   className="mx-auto block h-auto max-h-[480px] w-auto max-w-full object-contain"
                 />
               </motion.article>
@@ -1391,6 +1397,8 @@ function App() {
                 <img
                   src="/images/k-dan-logo.png"
                   alt="K Dan Safaris"
+                  loading="lazy"
+                  fetchPriority="low"
                   className="h-24 w-24 rounded-full object-cover shadow-lg"
                 />
               </div>
