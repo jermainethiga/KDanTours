@@ -101,6 +101,27 @@ const dayTripDialogImages = [
   '/images/Nairobidaytrip/optimized/IMG_20260317_152745_822.jpg'
 ];
 
+const aboutUsImages = [
+  'WhatsApp Image 2026-11-21 at 20.53.10.jpeg',
+  'WhatsApp Image 2026-11-21 at 20.53.12.jpeg',
+  'WhatsApp Image 2026-11-21 at 20.53.13.jpeg',
+  'WhatsApp Image 2026-11-21 at 20.53.49.jpeg',
+  'WhatsApp Image 2026-11-21 at 20.54.10.jpeg',
+  'WhatsApp Image 2026-11-21 at 21.38.10.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.18.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.19.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.20.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.21.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.22.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.23.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.24.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.25.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.26.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.28.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.32.jpeg',
+  'WhatsApp Image 2026-11-25 at 17.37.33.jpeg'
+].map((filename) => `/images/K%20Dan%20images/${encodeURIComponent(filename)}`);
+
 const aboutStars = Array.from({ length: 90 }, () => ({
   top: Math.random() * 100,
   left: Math.random() * 100,
@@ -1848,6 +1869,24 @@ function App() {
                     For over <strong className="text-white font-semibold">5 years</strong>, we have been helping travelers experience the very best of Kenya through carefully planned, personalized safaris. Our passion for wildlife, nature, and authentic hospitality inspires everything we do, and we take pride in creating journeys that leave our guests with unforgettable memories.
                   </p>
                 </div>
+
+                <section aria-labelledby="about-gallery-heading" className="mb-10 border-t border-white/10 pt-8">
+                  <h3 id="about-gallery-heading" className="text-2xl sm:text-3xl font-bold text-white mb-5 text-center">
+                    Moments from Our Safaris
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {aboutUsImages.map((src, index) => (
+                      <img
+                        key={src}
+                        src={src}
+                        alt={`K Dan Safaris experience ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-[4/3] object-cover rounded-xl border border-white/10"
+                      />
+                    ))}
+                  </div>
+                </section>
 
                 <div className="space-y-10 text-left">
                   <div className="border-t border-white/10 pt-8">
