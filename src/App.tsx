@@ -501,6 +501,7 @@ function App() {
   const [isInclusionsExclusionsOpen, setIsInclusionsExclusionsOpen] = useState(false);
   const [expandedDestinationId, setExpandedDestinationId] = useState<number | null>(null);
   const [isAboutPageOpen, setIsAboutPageOpen] = useState(false);
+  const [selectedAboutImage, setSelectedAboutImage] = useState<{ src: string; alt: string } | null>(null);
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
   const [customizeForm, setCustomizeForm] = useState({ name: '', email: '', availableDays: '', adults: '', kids: '', notes: '', locations: [] as string[] });
   const [customizeSubmissionState, setCustomizeSubmissionState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -513,6 +514,17 @@ function App() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!selectedAboutImage) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedAboutImage(null);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [selectedAboutImage]);
 
   // Cycle through destination images every 3 seconds
   useEffect(() => {
@@ -1876,14 +1888,21 @@ function App() {
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                     {aboutUsImages.map((src, index) => (
-                      <img
+                      <button
                         key={src}
-                        src={src}
-                        alt={`K Dan Safaris experience ${index + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full aspect-[4/3] object-cover rounded-xl border border-white/10"
-                      />
+                        type="button"
+                        onClick={() => setSelectedAboutImage({ src, alt: `K Dan Safaris experience ${index + 1}` })}
+                        aria-label={`Enlarge K Dan Safaris experience ${index + 1}`}
+                        className="group w-full aspect-[4/3] overflow-hidden rounded-xl border border-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                      >
+                        <img
+                          src={src}
+                          alt={`K Dan Safaris experience ${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </button>
                     ))}
                   </div>
                 </section>
@@ -1966,6 +1985,41 @@ function App() {
                 </div>
               </motion.div>
             </div>
+
+            <AnimatePresence>
+              {selectedAboutImage && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Enlarged safari photo"
+                  onClick={(event) => {
+                    if (event.target === event.currentTarget) setSelectedAboutImage(null);
+                  }}
+                  className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4 sm:p-8"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedAboutImage(null)}
+                    aria-label="Close enlarged image"
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                  <motion.img
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.2 }}
+                    src={selectedAboutImage.src}
+                    alt={selectedAboutImage.alt}
+                    className="max-w-full max-h-[88vh] object-contain rounded-lg shadow-2xl"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
