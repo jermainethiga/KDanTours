@@ -119,7 +119,9 @@ const aboutUsImages = [
   'WhatsApp Image 2026-11-25 at 17.37.26.jpeg',
   'WhatsApp Image 2026-11-25 at 17.37.28.jpeg',
   'WhatsApp Image 2026-11-25 at 17.37.32.jpeg',
-  'WhatsApp Image 2026-11-25 at 17.37.33.jpeg'
+  'WhatsApp Image 2026-11-25 at 17.37.33.jpeg',
+  'WhatsApp Image 2026-12-04 at 18.05.32.jpeg',
+  'WhatsApp Image 2026-12-04 at 18.05.33.jpeg'
 ].map((filename) => `/images/K%20Dan%20images/${encodeURIComponent(filename)}`);
 
 const aboutStars = Array.from({ length: 90 }, () => ({
